@@ -17,9 +17,6 @@ function LinkedList() {
   function prepend(val) {
     let temp = head;
     head = new Node(val, temp);
-    /*while (temp.nextNode!=null) {
-      temp = temp.nextNode;
-    }*/
   }
   function toString() {
     let curr = head;
@@ -87,13 +84,11 @@ function LinkedList() {
     }
     return null;
   }
-  //bruh, this took longer than it should have
+  //bruh, this took longer than it should have. So long that curr became current :/
   function insertAt(val, index) {
     let current = head;
     let count = 0;
-    let temp;
     let beforeInsert;
-    let hasInserted = false;
     let newNode;
     while (current.nextNode != null) {
       beforeInsert=current;
@@ -107,7 +102,20 @@ function LinkedList() {
       count++;
     }
   }
-  return {append, prepend, size, at, pop, toString, getHead, contains, find, getTail, insertAt}
+  function removeAt(index) {
+    let curr = head;
+    let count = 0;
+    while (curr != null) {
+      if (count==index-1) {
+        curr.nextNode=curr.nextNode.nextNode;
+        return;
+      } else {
+        curr = curr.nextNode;
+      }
+      count++;
+    }
+  }
+  return {append, prepend, removeAt, size, at, pop, toString, getHead, contains, find, getTail, insertAt}
 }
 
 export default LinkedList;
