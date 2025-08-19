@@ -6,9 +6,12 @@ list.append("2")
 list.append("3")
 
 list.prepend("4")
+
 console.log(list.size())
 console.log(`contain: ${list.contains("2")}`)
 console.log(`find: ${list.find("2")}`)
+list.insertAt("5", 1)
+
 
 
 console.log(`List: ${list.toString()}`)

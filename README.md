@@ -1,0 +1,2 @@
+# Purpose
+This is a project for the Odin Project where I've been tasked to create a Linked Lists as practice. I chose to create it out of factory function instead of classes. Hopefully I did this correctly.
