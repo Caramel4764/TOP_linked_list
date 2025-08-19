@@ -1,6 +1,4 @@
 function Node(value=null, nextNode=null) {
-  //this.value = value;
-  //this.nextNode = nextNode;
   return {value, nextNode};
 }
 
@@ -75,26 +73,24 @@ function LinkedList() {
       curr = curr.nextNode
     }
   }
-  function contains() {
-
+  function contains(val) {
+    for (let i = 0; i < this.size(); i++) {
+      if (this.at(i).value == val) {
+        return true;
+      }
+    }
+    return false;
   }
-  function find() {
-
+  function find(val) {
+    for (let i = 0; i < this.size(); i++) {
+      if (this.at(i).value == val) {
+        return i;
+      }
+    }
+    return null;
   }
   
-  return {append, prepend, size, at, pop, toString, getHead, getTail}
+  return {append, prepend, size, at, pop, toString, getHead, contains, find, getTail}
 }
-let list = new LinkedList();
-list.append("1")
-list.append("2")
-list.append("3")
 
-let ans3 = list.prepend("4")
-console.log(list.size())
-console.log(list.pop())
-//let test = new Node('te');
-
-
-console.log("")
-//console.log(list.toString())
-console.log(list.toString())
+export default LinkedList;
